@@ -1,0 +1,29 @@
+# Continuous home monitor (server-side capture). Audio is analysed in RAM and never stored.
+detector_checkpoint: models/pretrained/ast          # AudioSet AST, "Baby cry, infant cry" output
+reason_bundle: models/deploy/reason_aligned_v1      # aligned encoder + temperature-scaled probe
+window_seconds: 2.0
+hop_seconds: 1.0
+cry_threshold: 0.2          # measured: ~68% of cry clips, 0.3% false alarms on laugh/noise/silence
+episode_gap_seconds: 15     # cry windows closer than this belong to one episode
+min_episode_windows: 2
+recent_seconds: 600         # "last 10 minutes" distribution
+max_episodes: 20
+autostart: false
+# Audio: pulse (PipeWire/PulseAudio source), alsa, rtsp (URL from env), or file (testing).
+audio_source:
+  kind: pulse
+  device: alsa_input.usb-Creative_Technology_Ltd._Creative_Live__Cam_Sync_1080p_V2_Creative_Live__Cam_Sync_1080p_V2_Audio-02.analog-stereo
+# Video for viewers: v4l2 webcam, rtsp (same env URL), or none.
+video_source:
+  kind: v4l2
+  device: /dev/video0
+# For an RTSP camera (e.g. via go2rtc) put the URL in .env as CRY_STREAM_URL and use:
+#   audio_source: {kind: rtsp, url_env: CRY_STREAM_URL}
+#   video_source: {kind: rtsp, url_env: CRY_STREAM_URL}
+# Store each detected cry episode (audio + model output) locally for labeling. Never committed.
+recording:
+  enabled: true
+  directory: data/home_recordings
+  pre_roll_seconds: 5       # audio kept before the first detected cry window
+  post_roll_seconds: 3
+  max_episode_seconds: 900

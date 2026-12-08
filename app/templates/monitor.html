@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0f1115"><title>BoboCry · Home monitor</title><link rel="stylesheet" href="/static/monitor.css"></head>
+<body>
+<header class="bar"><div><strong>BoboCry</strong> <span class="muted">home monitor</span></div><span id="status" class="chip">Connecting…</span></header>
+<main>
+<section id="auth" class="card" hidden><h2>Access token</h2><p class="muted">Open the link printed by the server (it contains <code>?token=</code>) or paste the token here. It is stored only on this device.</p><form id="auth-form"><input id="token-input" autocomplete="off" placeholder="Monitor token" required><button class="btn primary">Save</button></form></section>
+
+<section class="card video-card"><img id="video" alt="Camera view" hidden><div id="video-empty" class="video-empty">Camera view appears while monitoring is running</div><div class="controls"><button id="start" class="btn primary">Start monitoring</button><button id="stop" class="btn" disabled>Stop</button></div></section>
+
+<section class="card"><div class="row"><h2>Crying now</h2><strong id="cry-value" class="mono">—</strong></div><div class="meter"><div id="cry-fill"></div><div id="cry-threshold" class="threshold"></div></div><canvas id="timeline" height="70" aria-label="Cry probability over the last 5 minutes, colored by the model's top reason"></canvas><div id="legend" class="legend small"></div><p id="cry-text" class="muted small">Waiting for audio.</p></section>
+
+<section class="card"><div class="row"><h2>Current episode</h2><span id="episode-meta" class="muted small"></span></div><canvas id="episode-chart" class="episode-chart" hidden aria-label="Model output over the current episode"></canvas><div id="episode" class="bars"><p class="muted">No crying detected right now.</p></div><p id="rec-live" class="small rec" hidden>● Recording this episode</p></section>
+
+<section class="card"><div class="row"><h2>Last 10 minutes</h2><span id="recent-meta" class="muted small"></span></div><div id="recent" class="bars"><p class="muted">No cry windows yet.</p></div></section>
+
+<section class="card"><div class="row"><h2>This session</h2><span id="session-meta" class="muted small"></span></div><div id="session" class="bars"><p class="muted">No cry windows yet.</p></div></section>
+
+<section class="card"><div class="row"><h2>Recorded cries</h2><span id="rec-meta" class="muted small"></span></div><p class="muted small">Tap a cry to listen and label it. Labels are your judgement (for example what settled the baby) and are saved on this computer only.</p><ul id="recordings" class="episodes"><li class="muted">None yet.</li></ul></section>
+
+<section id="editor" class="card" hidden>
+<div class="row"><h2 id="ed-title">Cry</h2><button id="ed-close" class="btn small-btn" aria-label="Close">✕</button></div>
+<audio id="ed-audio" controls preload="metadata"></audio>
+<canvas id="ed-chart" class="episode-chart editable" aria-label="Model output and your labels over time; drag to paint the selected label"></canvas>
+<p class="muted small">Top: model probabilities. Middle strip: model's top reason. Bottom strip: <strong>your labels</strong>. Pick a label, then drag across the chart to paint it; tap to jump the audio there.</p>
+<div id="palette" class="palette"></div>
+<div class="controls tight"><button id="ed-whole" class="btn primary">Label the whole cry</button><button id="ed-clear" class="btn">Clear my labels</button></div>
+<p class="small"><span class="muted">Whole-cry reason:</span> <strong id="ed-episode-label">not set</strong> <span id="ed-saved" class="muted"></span></p>
+<textarea id="ed-note" rows="2" maxlength="1000" placeholder="Note (optional): what you did, what helped"></textarea>
+<div class="controls tight"><button id="ed-delete" class="btn danger">Delete recording</button></div>
+</section>
+
+<p class="disclaimer small">Experimental research prototype. Percentages are the model's average class probabilities over detected cry windows (temperature-scaled on validation data, Dunstan-style categories). They are <strong>not</strong> confirmed reasons for crying and not medical advice. Always check on your baby. Detected cry episodes (with a few seconds before and after) are saved on this computer in <code>data/home_recordings</code> when recording is enabled; other audio is analysed in memory and not stored.</p>
+</main>
+<script type="module" src="/static/monitor.js"></script>
+</body></html>

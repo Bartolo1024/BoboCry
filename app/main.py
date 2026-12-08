@@ -17,15 +17,27 @@ from infant_cry.inference.smoothing import PredictionSmoother
 WEB = Path(__file__).parent
 
 
-def create_app(config=None, engine_factory=InferenceEngine):
+def create_app(config=None, engine_factory=InferenceEngine, monitor_autostart=None):
     cfg = config or inference_config()
+    if monitor_autostart is None:
+        from infant_cry.inference.home_monitor import service_config
+
+        monitor_autostart = service_config().autostart
 
     @asynccontextmanager
     async def lifespan(app):
         app.state.engine = engine_factory(cfg)
         app.state.gate = asyncio.Semaphore(cfg.max_concurrent_inference)
         app.state.clients = 0
+        app.state.monitor = None
+        if monitor_autostart:
+            from infant_cry.inference.home_monitor import MonitorService
+
+            app.state.monitor = MonitorService()
+            await run_in_threadpool(app.state.monitor.start)
         yield
+        if app.state.monitor is not None:
+            await run_in_threadpool(app.state.monitor.stop)
         app.state.engine = None
 
     app = FastAPI(title="Infant Cry AI — Research", lifespan=lifespan)
@@ -38,6 +50,10 @@ def create_app(config=None, engine_factory=InferenceEngine):
     from app.prediction_examples import router as examples_router
 
     app.include_router(examples_router)
+    from app.monitor import LanAccessMiddleware, router as monitor_router
+
+    app.include_router(monitor_router)
+    app.add_middleware(LanAccessMiddleware)
     app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
     def check_origin(origin):

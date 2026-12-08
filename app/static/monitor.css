@@ -1,0 +1,36 @@
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e8eaf0;--muted:#8b93a7;--accent:#7aa2ff;--warn:#f2b25c;--ok:#5fd08a;
+--c0:#7aa2ff;--c1:#f2b25c;--c2:#5fd0c4;--c3:#e57c9b;--c4:#b48cff;--c5:#a7adba;--c6:#5b6170;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f5f6f8;--card:#fff;--line:#e3e6ec;--text:#141821;--muted:#5d6577;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+main{max-width:720px;margin:0 auto;padding:12px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+h2{font-size:15px;margin:0 0 8px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.muted{color:var(--muted)}.small{font-size:12.5px}.mono{font-family:ui-monospace,Menlo,monospace}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.on{color:var(--ok);border-color:var(--ok)}.chip.warn{color:var(--warn);border-color:var(--warn)}
+.btn{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b0d12;font-weight:600}.btn:disabled{opacity:.45}
+.video-card{padding:0;overflow:hidden}#video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.video-empty{aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(127,127,127,.06) 10px 20px)}
+.controls{display:flex;gap:8px;padding:12px}
+.meter{position:relative;height:10px;border-radius:6px;background:var(--line);overflow:hidden}#cry-fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+.threshold{position:absolute;top:0;bottom:0;width:2px;background:var(--warn)}
+#timeline{width:100%;margin-top:10px}
+.bars{display:grid;gap:8px}.bar-row{display:grid;grid-template-columns:96px 1fr 46px;align-items:center;gap:8px}
+.bar-track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar-fill{height:100%;border-radius:6px;transition:width .4s}
+.bar-row.top .bar-label{font-weight:650}
+.episodes{list-style:none;margin:0;padding:0;display:grid;gap:8px}.episodes li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+form{display:flex;gap:8px}input{flex:1;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.disclaimer{color:var(--muted);padding:0 4px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.episode-chart{display:block;width:100%;height:190px;margin:4px 0 10px;touch-action:pan-y}.episode-chart.editable{touch-action:none;cursor:crosshair}
+.rec{color:#ef6b6b;margin:6px 0 0}
+#recordings li{cursor:pointer}#recordings li:hover{color:var(--accent)}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge.mine{color:#0b0d12;border-color:transparent;font-weight:600}
+audio{width:100%;margin:4px 0}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.palette button{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:999px;border:2px solid transparent;color:#0b0d12;font-weight:600}
+.palette button.selected{outline:3px solid var(--text);outline-offset:1px}.palette button.erase{background:transparent;color:var(--text);border-color:var(--line)}
+.controls.tight{padding:6px 0}.small-btn{padding:4px 10px}.btn.danger{color:#ef6b6b;border-color:#ef6b6b55}
+textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
