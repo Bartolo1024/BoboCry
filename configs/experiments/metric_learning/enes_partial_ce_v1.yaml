@@ -1,0 +1,18 @@
+output: artifacts/metric_learning/enes_partial_ce_v1
+cache: artifacts/metric_learning/enes_v1
+labels:
+- hungry
+- discomfort
+- isolation
+seed: 42
+objective: ce
+temporal: none
+pooling: mean_std
+epochs: 6
+steps_per_epoch: 40
+backbone_lr: 5.0e-06
+head_lr: 0.0001
+queue_size: 256
+metric_weight: 0.1
+max_seconds: 1800
+test_enabled: false

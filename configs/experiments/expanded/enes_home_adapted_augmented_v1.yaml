@@ -1,0 +1,113 @@
+audio:
+  duration_seconds: 5.0
+  evaluation_crop: center
+  hop_length: 160
+  hop_seconds: 5.0
+  mono: true
+  n_fft: 512
+  n_mels: 64
+  n_mfcc: 20
+  normalize: false
+  padding: zero
+  sample_rate: 16000
+  silence_rms: 0.0001
+  train_crop: random
+augmentation:
+  enabled: true
+  gain_probability: 0
+  home_enabled: true
+  home_gain_db_max: 3
+  home_gain_db_min: -9
+  home_noise_probability: 0.5
+  noise_probability: 0
+  reverb_probability: 0.3
+  reverb_seconds_max: 0.25
+  reverb_seconds_min: 0.05
+  snr_db_max: 30
+  snr_db_min: 10
+  specaugment: false
+  time_shift_probability: 0.2
+data:
+  datasets:
+    exclude: []
+    include:
+    - enes_baby_cries
+  deduplicate: true
+  labels:
+  - hungry
+  - discomfort
+  - isolation
+  manifest: data/domain_adaptation/enes_permission_v1/enes_supervised_reserved.parquet
+  max_duration_seconds: 300.0
+  min_duration_seconds: 0.5
+  task: context_cry_classification
+experiment:
+  name: enes_home_adapted_augmented_v1
+  seed: 42
+model:
+  architecture: ast
+  checkpoint: artifacts/domain_adaptation/enes_ssl_full_permission_v1/encoder
+  gradient_checkpointing: true
+  head:
+    dropout: 0.4
+    hidden_dim: 128
+  revision: f826b80d28226b62986cc218e5cec390b1096902
+  transfer_learning:
+    mode: partial_finetune
+    unfreeze_last_n_blocks: 2
+output:
+  directory: artifacts/experiments
+split:
+  group_column: infant_id
+  inner_validation_ratio: 0.15
+  manifest_path: data/domain_adaptation/enes_permission_v1/enes_supervised_reserved.parquet
+  manifest_sha256: 5272ae34b9d55e5a64a82ca2af353a52cdd21cf4129925371617b1e884bc407b
+  min_samples: 1
+  missing_class_policy: warn
+  missing_group_policy: error
+  n_splits: 5
+  seed: 42
+  strategy: infant_group
+  test_datasets: []
+  test_ratio: 0.15
+  train_datasets: all_remaining
+  train_ratio: 0.7
+  val_datasets: []
+  val_ratio: 0.15
+tracking:
+  backend: wandb
+  entity: null
+  mode: online
+  project: infant-cry-ai
+  run_id: null
+training:
+  batch_size: 8
+  calibrate_min_samples: 50
+  class_balance:
+    strategy: none
+  cpu_threads: 4
+  early_stopping_min_epochs: 8
+  early_stopping_patience: 6
+  epochs: 20
+  evaluate_test: false
+  gradient_accumulation_steps: 2
+  gradient_clip: 1.0
+  label_smoothing: 0.05
+  learning_rate:
+    backbone: 1.0e-06
+    head: 3.0e-05
+  max_seconds: 10200
+  mixed_precision: auto
+  monitor_metric: val_macro_f1
+  monitoring:
+    log_every_optimizer_steps: 25
+    prediction_examples: 12
+    probe_samples: 96
+    validation_every_optimizer_steps: 250
+  num_workers: 2
+  optimizer: adamw
+  prefetch_factor: 2
+  sampling: hierarchical
+  scheduler: cosine
+  tensorboard: true
+  weight_decay: 0.05

@@ -1,0 +1,43 @@
+batch_size: 2
+checkpoint: models/pretrained/ast
+learning_rate: 5.0e-06
+max_seconds: 1800
+mode: partial_finetune
+output: artifacts/experiments/multitask_ast_v1
+seed: 42
+steps: 1000
+task_sampling: uniform
+tasks:
+  dbl_vocalization:
+    enabled: false
+    gate: infantcry_dbl
+    labels:
+    - eairh
+    - eh
+    - heh
+    - neh
+    - owh
+    manifest: null
+    weight: 1
+  enes_context:
+    enabled: true
+    gate: enes_baby_cries
+    labels:
+    - hungry
+    - discomfort
+    - isolation
+    manifest: data/domain_adaptation/v1/enes_strict_reserved.parquet
+    weight: 1
+  everyday_reason:
+    enabled: true
+    labels:
+    - hungry
+    - belly_pain
+    - burping
+    - discomfort
+    - tired
+    manifest: data/splits/controlled_ast_20261203.parquet
+    weight: 1
+test_enabled: false
+unfreeze_blocks: 2
+wandb_mode: online

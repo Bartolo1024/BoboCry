@@ -1,0 +1,16 @@
+primary_labels:
+- hungry
+- belly_pain
+- burping
+- discomfort
+- tired
+test_enabled: false
+enabled: false
+status: prepared_not_executed
+task_sampling:
+  everyday_reason: 0.75
+  auxiliary: 0.25
+preserve_eval_equivalents: true
+regression_targets: 176
+reason_labels: null
+eligibility_required: true

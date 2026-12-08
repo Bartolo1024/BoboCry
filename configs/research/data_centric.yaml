@@ -1,0 +1,14 @@
+seed: 42
+split_manifest: data/splits/controlled_ast_20261203.parquet
+output: artifacts/data_centric/v1
+cache_root: data/features/frozen_cache
+ast_checkpoint: models/pretrained/ast
+sample_rate: 16000
+window_seconds: 5.0
+hop_seconds: 5.0
+benchmark:
+  features: [mfcc, acoustic, ast, combined]
+  inner_folds: 3
+  cpu_threads: 2
+  max_mlp_iterations: 200
+  candidates_per_model: 2

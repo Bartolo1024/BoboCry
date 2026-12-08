@@ -1,0 +1,12 @@
+experiment:
+  name: mfcc_baseline
+  seed: 42
+model:
+  architecture: mfcc_mlp
+  head:
+    hidden_dim: 64
+    dropout: 0.2
+training:
+  epochs: 3
+  batch_size: 16
+  max_seconds: 600

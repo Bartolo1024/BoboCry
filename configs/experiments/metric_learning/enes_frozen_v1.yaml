@@ -1,0 +1,34 @@
+output: artifacts/metric_learning/enes_frozen_v1
+cache: artifacts/metric_learning/enes_v1
+labels:
+- hungry
+- discomfort
+- isolation
+representations:
+- original_ast
+- wavlm_layer6_mean_std
+- wavlm_layer9_mean_std
+- wavlm_layer12_mean_std
+- emotion2vec_mean
+- emotion2vec_mean_std
+objectives:
+- ce
+- ce_supcon
+- arcface
+head:
+  embedding_dim: 256
+  hidden_dim: 256
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.01
+  temperature: 0.1
+  metric_weight: 0.1
+  margin: 0.2
+  epoch_candidates:
+  - 10
+  - 20
+  - 30
+  steps_per_epoch: 20
+  max_fit_seconds: 300
+  sampling:
+    k: 4

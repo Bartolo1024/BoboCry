@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "test_fraction": 0.2,
+  "validation_fraction": 0.2,
+  "model": "logistic_regression",
+  "class_weight": "balanced",
+  "group_policy": "connected components of source recording, subject/app instance, PCM and byte duplicates; unknown identities conservative dataset group",
+  "embedding_model": "MIT/ast-finetuned-audioset-10-10-0.4593",
+  "embedding_revision": null
+}

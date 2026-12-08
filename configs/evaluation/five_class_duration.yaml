@@ -1,0 +1,10 @@
+# Primary BoboCry task. Enes context labels remain a separate auxiliary task.
+labels: [hungry, belly_pain, burping, discomfort, tired]
+checkpoint: artifacts/experiments/controlled_ast_02_partial_control/split/best_model
+manifest: data/splits/controlled_ast_20261203.parquet
+manifest_sha256: 8e708e07571eebb3439a54613cd8e7199130dce2aeef81637937db9d5003924e
+partition: validation
+test_enabled: false
+crop_seconds: 5
+maximum_source_seconds: 10
+output: artifacts/expanded/five_class_duration_v1

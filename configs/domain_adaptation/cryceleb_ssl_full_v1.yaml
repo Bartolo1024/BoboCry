@@ -1,0 +1,27 @@
+accumulation: 8
+audit_report: data/domain_adaptation/expanded_v1/report.json
+audit_sha256: a7c183327200bf8f4043092078b5dee7201d802999a185eff071ea484c5bbcba
+augmentation:
+  gain_db: 3
+  noise_probability: 0.3
+  noise_relative_rms: 0.01
+backbone_lr: 5.0e-06
+batch_size: 2
+checkpoint: artifacts/domain_adaptation/cryceleb_ssl_5k_v1/encoder
+contrastive:
+  momentum: 0.999
+  projection: 128
+  queue_size: 1024
+  temperature: 0.2
+manifest: data/domain_adaptation/expanded_v1/cryceleb_eligible.parquet
+manifest_sha256: eb26850d05da71c983031c7382710cbc44132aa0f45e587fc3ebe7a8d79fd3cb
+max_seconds: 1800
+max_steps: 6709
+mode: partial_finetune
+output: artifacts/domain_adaptation/cryceleb_ssl_full_v1
+projection_lr: 0.0001
+require_cuda: true
+seed: 42
+unfreeze_blocks: 2
+wandb_mode: online
+workers: 2

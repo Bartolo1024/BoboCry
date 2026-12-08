@@ -1,0 +1,29 @@
+output: artifacts/five_class_metric_learning/adapted_ablation_v1
+manifest: data/splits/controlled_ast_20261203.parquet
+manifest_sha256: 8e708e07571eebb3439a54613cd8e7199130dce2aeef81637937db9d5003924e
+seed: 42
+wandb: true
+max_total_seconds: 3600
+representations:
+  cryceleb_ast: artifacts/five_class_metric_learning/caches/cryceleb_ast/native.npy
+  enes_ast: artifacts/five_class_metric_learning/caches/enes_ast/native.npy
+objectives:
+- ce
+- ce_supcon
+head:
+  embedding_dim: 256
+  hidden_dim: 256
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.01
+  temperature: 0.1
+  metric_weight: 0.1
+  margin: 0.2
+  epoch_candidates:
+  - 10
+  - 20
+  - 30
+  steps_per_epoch: 20
+  max_fit_seconds: 300
+  sampling:
+    k: 4

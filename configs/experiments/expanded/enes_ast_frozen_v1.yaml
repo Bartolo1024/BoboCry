@@ -1,0 +1,102 @@
+dataset_gate: enes_baby_cries
+features: ast
+sampling: hierarchical
+training_config:
+  audio:
+    duration_seconds: 5.0
+    evaluation_crop: center
+    hop_length: 160
+    hop_seconds: 5.0
+    mono: true
+    n_fft: 512
+    n_mels: 64
+    n_mfcc: 20
+    normalize: false
+    padding: zero
+    sample_rate: 16000
+    silence_rms: 0.0001
+    train_crop: random
+  augmentation:
+    enabled: false
+    gain_probability: 0.3
+    noise_probability: 0.3
+    specaugment: false
+    time_shift_probability: 0.2
+  data:
+    datasets:
+      exclude: []
+      include:
+      - enes_baby_cries
+    deduplicate: true
+    labels:
+    - hungry
+    - discomfort
+    - isolation
+    manifest: data/domain_adaptation/v1/enes_context_training_adapter.parquet
+    max_duration_seconds: 300.0
+    min_duration_seconds: 0.5
+    task: cry_reason_classification
+  experiment:
+    name: enes_ast_frozen_v1
+    seed: 42
+  model:
+    architecture: ast
+    checkpoint: models/pretrained/ast
+    gradient_checkpointing: false
+    head:
+      dropout: 0.3
+      hidden_dim: 256
+    revision: f826b80d28226b62986cc218e5cec390b1096902
+    transfer_learning:
+      mode: frozen_backbone
+      unfreeze_last_n_blocks: 2
+  output:
+    directory: artifacts/experiments
+  split:
+    group_column: infant_id
+    inner_validation_ratio: 0.15
+    manifest_path: data/domain_adaptation/v1/enes_context_training_adapter.parquet
+    manifest_sha256: e0cda10e7ad87120705aeb44e90b91df4d870400736f9755acb50bedd2c215f7
+    min_samples: 1
+    missing_class_policy: warn
+    missing_group_policy: error
+    n_splits: 5
+    seed: 42
+    strategy: infant_group
+    test_datasets: []
+    test_ratio: 0.15
+    train_datasets: all_remaining
+    train_ratio: 0.7
+    val_datasets: []
+    val_ratio: 0.15
+  tracking:
+    backend: wandb
+    entity: null
+    mode: online
+    project: infant-cry-ai
+    run_id: null
+  training:
+    batch_size: 2
+    calibrate_min_samples: 50
+    class_balance:
+      strategy: none
+    cpu_threads: 4
+    early_stopping_patience: 5
+    epochs: 20
+    evaluate_test: false
+    gradient_accumulation_steps: 8
+    gradient_clip: 1.0
+    label_smoothing: 0
+    learning_rate:
+      backbone: 5.0e-06
+      head: 0.0001
+    max_seconds: 1800
+    mixed_precision: auto
+    monitor_metric: val_macro_f1
+    num_workers: 2
+    optimizer: adamw
+    prefetch_factor: 2
+    sampling: hierarchical
+    scheduler: cosine
+    tensorboard: true
+    weight_decay: 0.01

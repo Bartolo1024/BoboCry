@@ -1,0 +1,29 @@
+accumulation: 8
+audit_report: data/domain_adaptation/enes_permission_v1/report.json
+audit_sha256: fcf53775bc674c2273ab06e5c6d07694be38d113db0b872b332e3e4de6fb1f7c
+augmentation:
+  gain_db: 3
+  noise_probability: 0.3
+  noise_relative_rms: 0.01
+backbone_lr: 5.0e-06
+batch_size: 2
+checkpoint: artifacts/domain_adaptation/cryceleb_ssl_full_v1/encoder
+contrastive:
+  momentum: 0.999
+  projection: 128
+  queue_size: 1024
+  temperature: 0.2
+dataset: enes_baby_cries
+group_balanced_loss: true
+manifest: data/domain_adaptation/enes_permission_v1/enes_eligible.parquet
+manifest_sha256: a526ac81b9c1a1f3125ad3ae679751a86345b0d347f2320e93cade2eb9392257
+max_seconds: 3000
+max_steps: 26194
+mode: partial_finetune
+output: artifacts/domain_adaptation/enes_ssl_full_permission_v1
+projection_lr: 0.0001
+require_cuda: true
+seed: 42
+unfreeze_blocks: 2
+wandb_mode: online
+workers: 2

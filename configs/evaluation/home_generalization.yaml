@@ -1,0 +1,77 @@
+protocol_version: home-generalization-v1
+status: proposed_target_home_protocol_no_home_data_collected
+final_test_enabled: false
+current_task: enes_context
+priority_home_task: cry_detection
+reason_outputs: experimental_context_estimates_only
+splitting:
+  development: existing_source_infant_grouped_reservations
+  cross_dataset: compatible_targets_and_provenance_audit_required
+  home_adaptation: separately_consented_earlier_sessions_only
+  home_final_test: untouched_later_days_and_sessions
+  parent_recordings_indivisible: true
+  equivalent_segments_indivisible: true
+  infant_generalization_claim: requires_verified_disjoint_infants
+  personalized_home_claim: same_home_temporal_holdout_only
+metrics:
+  detection:
+  - event_precision
+  - event_recall
+  - false_alarms_per_hour
+  - detection_delay_seconds
+  context:
+  - macro_f1
+  - balanced_accuracy
+  - per_class_recall
+  - nll
+  - brier
+  - calibration_error
+  abstention:
+  - coverage
+  - accuracy_when_accepted
+  - errors_when_accepted
+  uncertainty_unit: parent_recording_or_session
+conditions:
+- microphone_and_device
+- room
+- distance
+- time_of_day
+- fan_or_appliance
+- television_or_music
+- adult_speech
+- silence
+- laughter
+collection:
+  automatic_recording: false
+  caregiver_consent_required: true
+  consent_of_other_recorded_people_required: true
+  raw_audio_external_upload: false
+  infants_never_deliberately_distressed: true
+  annotation_fields:
+  - observed_cry_start_end
+  - observed_context
+  - caregiver_reported_suspected_reason
+  - action_taken
+  - response_to_action
+  - uncertain_or_multiple_contexts
+  suspected_reason_is_verified_cause: false
+  final_home_manifest_required: true
+selection:
+  hyperparameter_source: development_only
+  thresholds: separate_development_calibration_sessions
+  use_final_home_test_for_selection: false
+  synthetic_stress_is_real_home_validation: false
+target_device:
+  type: baby_monitor
+  source: user confirmed
+  brand_model: null
+  input_path: null
+  evaluate_at: actual receiver/output fed to BoboCry
+  processing_to_verify:
+  - codec_and_sample_rate
+  - automatic_gain_control
+  - noise_suppression
+  - voice_activation_and_gaps
+  - packet_loss_if_streaming
+  - parent_unit_speaker_if_acoustically_recaptured
+  processing_features_are_assumed: false

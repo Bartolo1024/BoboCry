@@ -1,0 +1,16 @@
+budget_hours: 12
+maximum_epochs: 60
+patience: 8
+max_fit_seconds: 5400
+seed: 42
+test_enabled: false
+auto_deploy: false
+selection: training_only_inner_group_holdout
+jobs:
+  - [enes_ce, enes, ce, none, mean_std, null]
+  - [enes_supcon, enes, ce_supcon, none, mean_std, null]
+  - [reason_ce, reason, ce, none, mean_std, null]
+  - [reason_supcon, reason, ce_supcon, none, mean_std, null]
+  - [reason_enes_adapted_supcon, reason, ce_supcon, none, mean_std, enes_supcon]
+  - [enes_arcface, enes, arcface, none, mean_std, null]
+  - [enes_temporal_supcon, enes, ce_supcon, conv, attentive_std, null]

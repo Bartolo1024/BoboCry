@@ -1,0 +1,10 @@
+{
+  "mode": "pilot",
+  "total_gpu_seconds": 7200,
+  "stage_1k_seconds": 1800,
+  "stage_5k_seconds": 3600,
+  "remaining_downstream_seconds": 1800,
+  "full_stage_enabled": true,
+  "test_enabled": false,
+  "full_stage_justification": "5k training-only stability check passed; one full eligible-pool pass completed"
+}

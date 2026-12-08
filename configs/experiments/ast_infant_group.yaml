@@ -1,0 +1,10 @@
+experiment:
+  name: ast_infant_group
+  seed: 42
+model:
+  architecture: ast
+training:
+  max_seconds: 600
+split:
+  strategy: infant_group
+  missing_group_policy: exclude

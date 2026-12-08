@@ -1,0 +1,12 @@
+experiment:
+  name: cry_detection
+  seed: 42
+model:
+  architecture: ast
+training:
+  max_seconds: 600
+data:
+  task: cry_detection
+  labels:
+  - cry
+  - non_cry

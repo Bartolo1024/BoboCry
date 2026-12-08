@@ -1,0 +1,27 @@
+seed: 42
+require_cuda: true
+checkpoint: models/pretrained/ast
+mode: partial_finetune
+unfreeze_blocks: 2
+audit_report: data/domain_adaptation/v1/report.json
+audit_sha256: 1aa4edadbb81b76122709e5da360514a53ef3e800ccffbc2af2ba18241800977
+batch_size: 2
+accumulation: 4
+workers: 2
+backbone_lr: 1.0e-05
+projection_lr: 0.0001
+max_steps: 500
+max_seconds: 600
+contrastive:
+  projection: 128
+  queue_size: 1024
+  temperature: 0.2
+  momentum: 0.999
+augmentation:
+  gain_db: 3
+  noise_probability: 0.3
+  noise_relative_rms: 0.01
+wandb_mode: online
+manifest: data/domain_adaptation/v1/cryceleb_1000.parquet
+manifest_sha256: fbd95fbc7eb5865f375caec4d6847091c84e91f13708736fab5c57acb8f86ba4
+output: artifacts/domain_adaptation/pilot_1000

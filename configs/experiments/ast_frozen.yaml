@@ -1,0 +1,7 @@
+experiment:
+  name: ast_frozen
+  seed: 42
+model:
+  architecture: ast
+training:
+  max_seconds: 600

@@ -1,0 +1,97 @@
+# Prepared only: confirm OSF license and archive version before training.
+experiment:
+  name: enes_context_strict_frozen_pending_source_review
+  seed: 42
+data:
+  task: cry_reason_classification
+  manifest: data/domain_adaptation/v1/enes_context_training_adapter.parquet
+  datasets:
+    include:
+    - enes_baby_cries
+    exclude: []
+  labels:
+  - hungry
+  - discomfort
+  - isolation
+  min_duration_seconds: 0.5
+  max_duration_seconds: 300.0
+  deduplicate: true
+split:
+  manifest_path: data/domain_adaptation/v1/enes_context_training_adapter.parquet
+  manifest_sha256: e0cda10e7ad87120705aeb44e90b91df4d870400736f9755acb50bedd2c215f7
+  strategy: infant_group
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+  group_column: infant_id
+  missing_group_policy: error
+  train_datasets: all_remaining
+  val_datasets: []
+  test_datasets: []
+  inner_validation_ratio: 0.15
+  n_splits: 5
+  missing_class_policy: warn
+  min_samples: 1
+audio:
+  sample_rate: 16000
+  duration_seconds: 5.0
+  hop_seconds: 5.0
+  mono: true
+  normalize: false
+  padding: zero
+  train_crop: random
+  evaluation_crop: center
+  silence_rms: 0.0001
+  n_mfcc: 20
+  n_fft: 512
+  hop_length: 160
+  n_mels: 64
+model:
+  architecture: ast
+  checkpoint: models/pretrained/ast
+  revision: f826b80d28226b62986cc218e5cec390b1096902
+  transfer_learning:
+    mode: frozen_backbone
+    unfreeze_last_n_blocks: 2
+  head:
+    hidden_dim: 256
+    dropout: 0.3
+training:
+  epochs: 1
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  optimizer: adamw
+  learning_rate:
+    backbone: 1.0e-05
+    head: 0.001
+  weight_decay: 0.01
+  scheduler: cosine
+  early_stopping_patience: 5
+  monitor_metric: val_macro_f1
+  mixed_precision: auto
+  class_balance:
+    strategy: none
+  gradient_clip: 1.0
+  num_workers: 2
+  prefetch_factor: 2
+  max_seconds: 600
+  cpu_threads: 4
+  calibrate_min_samples: 50
+  tensorboard: true
+  label_smoothing: 0
+  evaluate_test: false
+augmentation:
+  enabled: false
+  noise_probability: 0.3
+  gain_probability: 0.3
+  time_shift_probability: 0.2
+  specaugment: false
+output:
+  directory: artifacts/experiments
+tracking:
+  backend: wandb
+  project: infant-cry-ai
+  entity: null
+  mode: offline
+  run_id: null

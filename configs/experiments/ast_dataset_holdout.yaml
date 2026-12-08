@@ -1,0 +1,14 @@
+experiment:
+  name: ast_dataset_holdout
+  seed: 42
+model:
+  architecture: ast
+training:
+  max_seconds: 600
+split:
+  strategy: dataset_holdout
+  train_datasets:
+  - donateacry
+  val_datasets:
+  - kaggle_baby_cry
+  test_datasets: []

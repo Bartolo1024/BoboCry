@@ -1,0 +1,99 @@
+experiment:
+  name: controlled_ast_03_reduced_lr
+  seed: 42
+data:
+  task: cry_reason_classification
+  manifest: data/manifests/unified.parquet
+  datasets:
+    include:
+    - donateacry
+    - kaggle_baby_cry
+    exclude: []
+  labels:
+  - hungry
+  - belly_pain
+  - burping
+  - discomfort
+  - tired
+  min_duration_seconds: 0.5
+  max_duration_seconds: 300.0
+  deduplicate: true
+split:
+  manifest_path: data/splits/controlled_ast_20261203.parquet
+  manifest_sha256: 8e708e07571eebb3439a54613cd8e7199130dce2aeef81637937db9d5003924e
+  strategy: random_stratified
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+  group_column: infant_id
+  missing_group_policy: exclude
+  train_datasets: all_remaining
+  val_datasets: []
+  test_datasets: []
+  inner_validation_ratio: 0.15
+  n_splits: 5
+  missing_class_policy: warn
+  min_samples: 1
+audio:
+  sample_rate: 16000
+  duration_seconds: 5.0
+  hop_seconds: 5.0
+  mono: true
+  normalize: false
+  padding: zero
+  train_crop: random
+  evaluation_crop: center
+  silence_rms: 0.0001
+  n_mfcc: 20
+  n_fft: 512
+  hop_length: 160
+  n_mels: 64
+model:
+  architecture: ast
+  checkpoint: models/pretrained/ast
+  revision: f826b80d28226b62986cc218e5cec390b1096902
+  transfer_learning:
+    mode: partial_finetune
+    unfreeze_last_n_blocks: 2
+  head:
+    hidden_dim: 256
+    dropout: 0.3
+training:
+  epochs: 20
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  optimizer: adamw
+  learning_rate:
+    backbone: 3.0e-06
+    head: 0.0003
+  weight_decay: 0.01
+  scheduler: cosine
+  early_stopping_patience: 5
+  monitor_metric: val_macro_f1
+  mixed_precision: auto
+  class_balance:
+    strategy: none
+  gradient_clip: 1.0
+  num_workers: 2
+  prefetch_factor: 2
+  max_seconds: 3600.0
+  cpu_threads: 4
+  calibrate_min_samples: 50
+  tensorboard: true
+  label_smoothing: 0
+  evaluate_test: false
+augmentation:
+  enabled: false
+  noise_probability: 0.3
+  gain_probability: 0.3
+  time_shift_probability: 0.2
+  specaugment: false
+output:
+  directory: artifacts/experiments
+tracking:
+  backend: wandb
+  project: infant-cry-ai
+  entity: null
+  mode: online
+  run_id: null

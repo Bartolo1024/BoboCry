@@ -1,0 +1,27 @@
+experiment:
+  name: ast_partial_wandb
+  seed: 42
+model:
+  architecture: ast
+  checkpoint: models/pretrained/ast
+  transfer_learning:
+    mode: partial_finetune
+    unfreeze_last_n_blocks: 2
+  head:
+    hidden_dim: 256
+    dropout: 0.3
+training:
+  epochs: 20
+  batch_size: 2
+  num_workers: 2
+  prefetch_factor: 2
+  gradient_accumulation_steps: 4
+  learning_rate:
+    backbone: 0.00001
+    head: 0.001
+  max_seconds: 600
+tracking:
+  backend: wandb
+  project: infant-cry-ai
+  entity: null
+  mode: offline

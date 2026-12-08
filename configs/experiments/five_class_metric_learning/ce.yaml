@@ -1,0 +1,36 @@
+output: artifacts/five_class_metric_learning/ablation_ce_v1
+manifest: data/splits/controlled_ast_20261203.parquet
+manifest_sha256: 8e708e07571eebb3439a54613cd8e7199130dce2aeef81637937db9d5003924e
+seed: 42
+wandb: true
+max_total_seconds: 3600
+representations:
+  original_ast: artifacts/five_class_metric_learning/caches/original_ast/native.npy
+  cryceleb_ast: artifacts/five_class_metric_learning/caches/cryceleb_ast/native.npy
+  enes_ast: artifacts/five_class_metric_learning/caches/enes_ast/native.npy
+  wavlm_layer6_mean: artifacts/five_class_metric_learning/caches/wavlm_base_plus/layer6_mean.npy
+  wavlm_layer6_mean_std: artifacts/five_class_metric_learning/caches/wavlm_base_plus/layer6_mean_std.npy
+  wavlm_layer9_mean_std: artifacts/five_class_metric_learning/caches/wavlm_base_plus/layer9_mean_std.npy
+  wavlm_layer12_mean: artifacts/five_class_metric_learning/caches/wavlm_base_plus/layer12_mean.npy
+  wavlm_layer12_mean_std: artifacts/five_class_metric_learning/caches/wavlm_base_plus/layer12_mean_std.npy
+  emotion2vec_mean: artifacts/five_class_metric_learning/caches/emotion2vec/mean.npy
+  emotion2vec_mean_std: artifacts/five_class_metric_learning/caches/emotion2vec/mean_std.npy
+objectives:
+- ce
+head:
+  embedding_dim: 256
+  hidden_dim: 256
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.01
+  temperature: 0.1
+  metric_weight: 0.1
+  margin: 0.2
+  epoch_candidates:
+  - 10
+  - 20
+  - 30
+  steps_per_epoch: 20
+  max_fit_seconds: 300
+  sampling:
+    k: 4
