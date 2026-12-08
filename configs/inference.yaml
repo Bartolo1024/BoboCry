@@ -1,0 +1,19 @@
+mode: reason_only
+reason_checkpoint: null
+detector_checkpoint: null
+window_seconds: 5.0
+hop_seconds: 1.0
+cry_threshold: 0.7
+reason_confidence_threshold: 0.6
+max_upload_bytes: 10485760
+max_audio_seconds: 30
+max_connections: 4
+max_concurrent_inference: 1
+max_message_bytes: 262144
+cpu_threads: 4
+smoothing:
+  enabled: true
+  method: exponential_moving_average
+  alpha: 0.4
+min_consecutive_predictions: 2
+allowed_origins: [http://localhost:8000, http://127.0.0.1:8000]

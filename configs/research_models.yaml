@@ -1,0 +1,91 @@
+models:
+  adapted_reason:
+    annotation_type: source-suspected reason
+    checkpoint: artifacts/expanded/representation_comparison_v1/adapted_ast
+    labels:
+    - hungry
+    - belly_pain
+    - burping
+    - discomfort
+    - tired
+    limitation: Historical validation only; apparent calibration; local noncommercial
+      use.
+    task: everyday_reason
+    threshold: 0.6
+  dbl_vocalization:
+    annotation_type: DBL vocalization
+    checkpoint: null
+    labels:
+    - eairh
+    - eh
+    - heh
+    - neh
+    - owh
+    limitation: Vocalization categories are not physiological causes; derived-source
+      rights unresolved.
+    task: dbl_vocalization
+    threshold: 0.6
+  enes_context:
+    annotation_type: parent context
+    checkpoint: null
+    labels:
+    - hungry
+    - discomfort
+    - isolation
+    limitation: 'Training blocked: OSF dataset license unset.'
+    task: enes_context
+    threshold: 0.6
+  multitask:
+    annotation_type: separate task heads
+    checkpoint: artifacts/experiments/multitask_ast_v1
+    labels: []
+    limitation: At least two eligible annotated tasks required; Enes/DBL blocked.
+    task: multitask
+    threshold: 0.6
+  original_reason:
+    annotation_type: source-suspected reason
+    checkpoint: artifacts/experiments/controlled_ast_02_partial_control/split/best_model
+    labels:
+    - hungry
+    - belly_pain
+    - burping
+    - discomfort
+    - tired
+    limitation: No verified infant independence; weak source-suspected reasons.
+    task: everyday_reason
+    threshold: 0.6
+  five_class_metric_ce:
+    checkpoint: artifacts/five_class_metric_learning/campaign_v1/ce
+    task: cry_reason_classification
+    annotation_type: original contributor-provided suspected cry reason
+    confidence_threshold: 0.6
+    limitation: Historical recording-group split; infant independence unverified;
+      probabilities uncalibrated. No automatic deployment.
+  five_class_metric_proxy_anchor:
+    checkpoint: artifacts/five_class_metric_learning/campaign_v1/proxy_anchor
+    task: cry_reason_classification
+    annotation_type: original contributor-provided suspected cry reason
+    confidence_threshold: 0.6
+    limitation: Historical recording-group split; infant independence unverified;
+      probabilities uncalibrated. No automatic deployment.
+  five_class_metric_triplet:
+    checkpoint: artifacts/five_class_metric_learning/campaign_v1/triplet
+    task: cry_reason_classification
+    annotation_type: original contributor-provided suspected cry reason
+    confidence_threshold: 0.6
+    limitation: Historical recording-group split; infant independence unverified;
+      probabilities uncalibrated. No automatic deployment.
+  five_class_metric_arcface:
+    checkpoint: artifacts/five_class_metric_learning/campaign_v1/arcface
+    task: cry_reason_classification
+    annotation_type: original contributor-provided suspected cry reason
+    confidence_threshold: 0.6
+    limitation: Historical recording-group split; infant independence unverified;
+      probabilities uncalibrated. No automatic deployment.
+  five_class_metric_ce_supcon:
+    checkpoint: artifacts/five_class_metric_learning/campaign_v1/ce_supcon
+    task: cry_reason_classification
+    annotation_type: original contributor-provided suspected cry reason
+    confidence_threshold: 0.6
+    limitation: Historical recording-group split; infant independence unverified;
+      probabilities uncalibrated. No automatic deployment.
