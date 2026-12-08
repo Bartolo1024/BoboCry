@@ -4,7 +4,7 @@ Research prototype for infant cry **detection** and everyday cry-**reason** esti
 
 > **Not a medical device.** Reason outputs are experimental model estimates based on parent-suspected and Dunstan-style labels, not confirmed causes of crying. Always check on the baby.
 
-**Results:** see [docs/RESULTS.md](docs/RESULTS.md) (short summary) and [`reports/`](reports) (full experiment write-ups). An introduction to the audio deep-learning background is in [docs/AUDIO_DEEP_LEARNING_MANUAL.md](docs/AUDIO_DEEP_LEARNING_MANUAL.md).
+**Results:** see [docs/RESULTS.md](docs/RESULTS.md) (short summary), [docs/DOMAIN_GENERALIZATION.md](docs/DOMAIN_GENERALIZATION.md) (embedding visualizations, problems and optimization targets) and [`reports/`](reports) (full experiment write-ups). An introduction to the audio deep-learning background is in [docs/AUDIO_DEEP_LEARNING_MANUAL.md](docs/AUDIO_DEEP_LEARNING_MANUAL.md).
 
 ## Setup
 

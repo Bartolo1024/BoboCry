@@ -1,6 +1,6 @@
 # BoboCry: results summary
 
-Research prototype for infant cry detection and everyday cry-reason estimation. **Not a medical device and not clinically validated.** All numbers are validation results on public datasets. The reserved test partition has not been evaluated, and there are no measurements in a real home yet. Full write-ups are in [`reports/`](../reports).
+Research prototype for infant cry detection and everyday cry-reason estimation. **Not a medical device and not clinically validated.** All numbers are validation results on public datasets. The reserved test partition has not been evaluated, and there are no measurements in a real home yet. Full write-ups are in [`reports/`](../reports); embedding visualizations and optimization targets are in [DOMAIN_GENERALIZATION.md](DOMAIN_GENERALIZATION.md).
 
 ## Task
 
