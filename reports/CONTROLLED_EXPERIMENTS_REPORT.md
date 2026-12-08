@@ -51,9 +51,9 @@ Each run contains `reliability.png`, `calibration.json`, `coverage_accuracy.png`
 
 ### controlled_ast_02_partial_control
 
-![Reliability](../artifacts/experiments/controlled_ast_02_partial_control/split/reliability.png)
+![Reliability](figures/02_partial_control_reliability.png)
 
-![Coverage](../artifacts/experiments/controlled_ast_02_partial_control/split/coverage_accuracy.png)
+![Coverage](figures/02_partial_control_coverage_accuracy.png)
 
 | Threshold | Coverage | Accepted accuracy | Discomfort coverage | Tired coverage |
 | --- | --- | --- | --- | --- |
@@ -64,9 +64,9 @@ Each run contains `reliability.png`, `calibration.json`, `coverage_accuracy.png`
 | 0.90 | 0.328 | 0.915 | 0.000 | 0.333 |
 ### controlled_ast_04_weighted_ce
 
-![Reliability](../artifacts/experiments/controlled_ast_04_weighted_ce/split/reliability.png)
+![Reliability](figures/04_weighted_ce_reliability.png)
 
-![Coverage](../artifacts/experiments/controlled_ast_04_weighted_ce/split/coverage_accuracy.png)
+![Coverage](figures/04_weighted_ce_coverage_accuracy.png)
 
 | Threshold | Coverage | Accepted accuracy | Discomfort coverage | Tired coverage |
 | --- | --- | --- | --- | --- |
@@ -77,9 +77,9 @@ Each run contains `reliability.png`, `calibration.json`, `coverage_accuracy.png`
 | 0.90 | 0.228 | 0.951 | 0.000 | 0.083 |
 ### controlled_ast_01_frozen
 
-![Reliability](../artifacts/experiments/controlled_ast_01_frozen/split/reliability.png)
+![Reliability](figures/01_frozen_reliability.png)
 
-![Coverage](../artifacts/experiments/controlled_ast_01_frozen/split/coverage_accuracy.png)
+![Coverage](figures/01_frozen_coverage_accuracy.png)
 
 | Threshold | Coverage | Accepted accuracy | Discomfort coverage | Tired coverage |
 | --- | --- | --- | --- | --- |
@@ -90,9 +90,9 @@ Each run contains `reliability.png`, `calibration.json`, `coverage_accuracy.png`
 | 0.90 | 0.300 | 0.963 | 0.000 | 0.083 |
 ### controlled_ast_03_reduced_lr
 
-![Reliability](../artifacts/experiments/controlled_ast_03_reduced_lr/split/reliability.png)
+![Reliability](figures/03_reduced_lr_reliability.png)
 
-![Coverage](../artifacts/experiments/controlled_ast_03_reduced_lr/split/coverage_accuracy.png)
+![Coverage](figures/03_reduced_lr_coverage_accuracy.png)
 
 | Threshold | Coverage | Accepted accuracy | Discomfort coverage | Tired coverage |
 | --- | --- | --- | --- | --- |
@@ -103,9 +103,9 @@ Each run contains `reliability.png`, `calibration.json`, `coverage_accuracy.png`
 | 0.90 | 0.256 | 0.978 | 0.000 | 0.083 |
 ### controlled_ast_05_label_smoothing
 
-![Reliability](../artifacts/experiments/controlled_ast_05_label_smoothing/split/reliability.png)
+![Reliability](figures/05_label_smoothing_reliability.png)
 
-![Coverage](../artifacts/experiments/controlled_ast_05_label_smoothing/split/coverage_accuracy.png)
+![Coverage](figures/05_label_smoothing_coverage_accuracy.png)
 
 | Threshold | Coverage | Accepted accuracy | Discomfort coverage | Tired coverage |
 | --- | --- | --- | --- | --- |
@@ -116,9 +116,9 @@ Each run contains `reliability.png`, `calibration.json`, `coverage_accuracy.png`
 | 0.90 | 0.294 | 0.906 | 0.000 | 0.333 |
 ### controlled_ast_06_audio_augmentation
 
-![Reliability](../artifacts/experiments/controlled_ast_06_audio_augmentation/split/reliability.png)
+![Reliability](figures/06_audio_augmentation_reliability.png)
 
-![Coverage](../artifacts/experiments/controlled_ast_06_audio_augmentation/split/coverage_accuracy.png)
+![Coverage](figures/06_audio_augmentation_coverage_accuracy.png)
 
 | Threshold | Coverage | Accepted accuracy | Discomfort coverage | Tired coverage |
 | --- | --- | --- | --- | --- |
@@ -257,9 +257,9 @@ The pre-selection provenance audit found **345 exact-PCM groups with conflicting
 
 Pooled 768-dimensional embeddings were extracted from the historical best epoch-4 AST backbone for the original train+validation data only. Sliding-window embeddings are averaged per recording. PCA and UMAP are fitted on training embeddings, then validation is transformed; no labels are supplied to either reducer. UMAP uses cosine distance, 15 neighbors, min_dist .1 and seed 42. Metadata/embeddings remain local.
 
-![PCA by class and source](../artifacts/research/embeddings_20261203/pca.png)
+![PCA by class and source](figures/embeddings_20261203_pca.png)
 
-![UMAP by class and source](../artifacts/research/embeddings_20261203/umap.png)
+![UMAP by class and source](figures/embeddings_20261203_umap.png)
 
 Infant coloring is explicitly unavailable rather than fabricated. These projections are exploratory, not proof of separability, causality, or generalization. Same-partition duplicates can overlap; recording conditions and dataset provenance can produce apparent clusters. The backbone itself was trained with class labels, even though the projection algorithms are unsupervised.
 

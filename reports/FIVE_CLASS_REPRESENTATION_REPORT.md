@@ -64,10 +64,10 @@ UMAP uses cosine distance, 15 neighbors, min_dist=0.1, seed=42. It fits training
 
 Metric learning produces very clean training clusters, while held-out discomfort and tired points remain mixed with hungry. This is evidence of a generalization gap, not successful separation of unseen crying causes. PCA and high-dimensional metrics are included to avoid judging improvement from UMAP appearance alone.
 
-- [campaign_v1 comparison](../artifacts/five_class_metric_learning/campaign_v1/umap_comparison.png)
-- [adapted_ablation_v1 comparison](../artifacts/five_class_metric_learning/adapted_ablation_v1/umap_comparison.png)
-- [emotion_ablation_v1 comparison](../artifacts/five_class_metric_learning/emotion_ablation_v1/umap_comparison.png)
-- [enes_auxiliary_v1 comparison](../artifacts/five_class_metric_learning/enes_auxiliary_v1/umap_comparison.png)
+- [campaign_v1 comparison](figures/metric_campaign_v1_umap.png)
+- [adapted_ablation_v1 comparison](figures/metric_adapted_ablation_v1_umap.png)
+- [emotion_ablation_v1 comparison](figures/metric_emotion_ablation_v1_umap.png)
+- [enes_auxiliary_v1 comparison](figures/metric_enes_auxiliary_v1_umap.png)
 
 ## Artifacts and execution status
 

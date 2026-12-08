@@ -54,9 +54,9 @@ Latest checkpoint per-class results are also saved in `latest_per_class.csv`.
 
 Rows are actual classes; columns are predictions. Each cell shows absolute count and row-normalized percentage. CSVs preserve exact values.
 
-![Best confusion](../artifacts/diagnostics/ast_rtx3060_validation_audit01/best_confusion.png)
+![Best confusion](figures/ast_rtx3060_validation_audit01_best_confusion.png)
 
-![Latest confusion](../artifacts/diagnostics/ast_rtx3060_validation_audit01/latest_confusion.png)
+![Latest confusion](figures/ast_rtx3060_validation_audit01_latest_confusion.png)
 
 ## Calibration and overconfident errors
 
@@ -69,9 +69,9 @@ Rows are actual classes; columns are predictions. Each cell shows absolute count
 | incorrect_confidence_ge_90_count | 19 | 24 |
 | correct_mean_nll | 0.07609106600284576 | 0.025548815727233887 |
 
-![Best reliability](../artifacts/diagnostics/ast_rtx3060_validation_audit01/best_reliability.png)
+![Best reliability](figures/ast_rtx3060_validation_audit01_best_reliability.png)
 
-![Latest reliability](../artifacts/diagnostics/ast_rtx3060_validation_audit01/latest_reliability.png)
+![Latest reliability](figures/ast_rtx3060_validation_audit01_latest_reliability.png)
 
 The reliability diagonal means confidence equals observed accuracy. Points below it indicate overconfidence. Confidence histograms separate correct and incorrect predictions. Small validation size makes bin estimates noisy.
 
