@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.venv
+.cache
+data
+models
+artifacts
+checkpoints
+.aws
+.codex
+.agents
+design
+__pycache__

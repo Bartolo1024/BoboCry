@@ -1,0 +1,13 @@
+services:
+  research:
+    build: .
+    ports: ['127.0.0.1:8000:8000']
+    volumes:
+      - ./models:/workspace/models:ro
+      - ./artifacts/experiments:/workspace/artifacts/experiments:ro
+      - ./configs/inference.yaml:/workspace/configs/inference.yaml:ro
+      - ./reports:/workspace/reports:ro
+    environment:
+      CRY_MODE: ${CRY_MODE:-reason_only}
+      CRY_REASON_CHECKPOINT: ${CRY_REASON_CHECKPOINT:-}
+      CRY_DETECTOR_CHECKPOINT: ${CRY_DETECTOR_CHECKPOINT:-}

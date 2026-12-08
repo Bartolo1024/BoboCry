@@ -1,0 +1,5 @@
+peft==0.18.0
+accelerate==1.16.0
+umap-learn==0.5.9.post2
+pynndescent==0.8.0
+psutil==7.2.2

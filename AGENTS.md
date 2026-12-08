@@ -1,0 +1,2 @@
+# Project instructions
+Use Context7 MCP for current library and platform documentation; resolve the library ID before querying. Do not invent labels or clinical validity. Preserve immutable raw sources and original metadata. Never commit data, credentials, infant identifiers, or checkpoints. Medical annotation research stays separate from everyday reason classification. Run pytest and Ruff after changes. Tests may use clearly marked synthetic fixtures; these are never dataset samples or research results.

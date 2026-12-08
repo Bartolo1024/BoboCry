@@ -1,0 +1,51 @@
+{
+  "detection": [
+    "cry",
+    "non_cry"
+  ],
+  "non_cry_subclasses": [
+    "silence",
+    "background_noise",
+    "laughter",
+    "speech",
+    "snoring",
+    "other_sound"
+  ],
+  "reason": [
+    "hungry",
+    "belly_pain",
+    "burping",
+    "discomfort",
+    "tired",
+    "too_cold",
+    "too_hot",
+    "temperature_discomfort",
+    "fear",
+    "pain",
+    "other",
+    "unknown"
+  ],
+  "medical": {
+    "policy": "Preserve original clinical annotations separately; never map to everyday reason targets."
+  },
+  "donateacry": {
+    "hu": "hungry",
+    "bu": "burping",
+    "bp": "belly_pain",
+    "dc": "discomfort",
+    "ti": "tired",
+    "lo": "other",
+    "ch": "temperature_discomfort",
+    "sc": "fear",
+    "dk": "unknown"
+  },
+  "aliases": {
+    "hunger": "hungry",
+    "hungry": "hungry",
+    "belly_pain": "belly_pain",
+    "burping": "burping",
+    "discomfort": "discomfort",
+    "tired": "tired",
+    "tiredness": "tired"
+  }
+}

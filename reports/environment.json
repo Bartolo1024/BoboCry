@@ -1,0 +1,35 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.17.9-76061709-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "librosa": "0.11.0",
+    "soundfile": "0.13.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "PyYAML": "6.0.3",
+    "tqdm": "4.70.1",
+    "pytest": "8.4.2",
+    "ruff": "0.15.10",
+    "huggingface-hub": "0.36.0",
+    "datasets": "4.3.0",
+    "transformers": "4.57.3",
+    "torch": "2.9.1+cpu",
+    "torchaudio": "2.9.1+cpu",
+    "xgboost": "3.1.2",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "audiomentations": "0.43.1",
+    "kaggle": "2.2.4",
+    "roboflow": "1.2.11",
+    "pyarrow": "23.0.1"
+  },
+  "hardware": {
+    "torch_available": true,
+    "cuda": false,
+    "mps": false,
+    "selected": "cpu"
+  },
+  "ffmpeg": "/usr/bin/ffmpeg"
+}

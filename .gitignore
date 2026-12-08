@@ -1,0 +1,33 @@
+.venv/
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*kaggle.json
+*access_token*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+data/**
+models/**
+checkpoints/**
+artifacts/**
+.cache/
+
+# Local runtime state, logs and machine-specific reports
+*.log
+data/monitor_token
+reports/validation.json
+design/implementation/browser_qa.json
+# Local assistant/editor settings
+.claude/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+notebooks/.ipynb_checkpoints/

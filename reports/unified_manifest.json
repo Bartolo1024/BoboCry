@@ -1,0 +1,16 @@
+{
+  "task_rows": 57478,
+  "audio_files": 29007,
+  "by_task": {
+    "cry_detection": 29007,
+    "representation_learning": 26093,
+    "cry_reason_classification": 2378
+  },
+  "by_dataset": {
+    "axondata": 18,
+    "cryceleb2023": 26093,
+    "donateacry": 1583,
+    "kaggle_baby_cry": 1313
+  },
+  "infant_id_policy": "Only source anonymous infant IDs; app installation is not an infant."
+}

@@ -1,0 +1,12 @@
+{
+  "sample_rate": 16000,
+  "window_seconds": 5.0,
+  "hop_seconds": 5.0,
+  "normalize_peak": false,
+  "trim_silence": false,
+  "min_seconds": 0.05,
+  "n_mfcc": 20,
+  "n_fft": 512,
+  "hop_length": 160,
+  "n_mels": 64
+}

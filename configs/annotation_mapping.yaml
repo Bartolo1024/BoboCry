@@ -1,0 +1,12 @@
+# Reviewed from actual downloaded category directories, not inferred from sound.
+# These are source-provided, weak reason labels, not clinically established causes.
+kaggle_baby_cry:
+  evidence: downloaded category directory; no verified infant identity
+  reasons:
+    hungry: hungry
+    belly pain: belly_pain
+    burping: burping
+    discomfort: discomfort
+    tired: tired
+    cold_hot: temperature_discomfort
+  negatives: [laugh, noise, silence]
